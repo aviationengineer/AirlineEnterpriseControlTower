@@ -107,7 +107,7 @@ def require_auth() -> bool:
         return False  # unreachable in a real run (st.stop raises)
     if is_authenticated():
         return True
-    st.title("WestJet — Enterprise Aviation Control Tower")
+    st.title("Enterprise Aviation Control Tower")
     st.markdown("Sign in to continue.")
     entered = st.text_input("Password", type="password",
                             key="auth_password")

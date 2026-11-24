@@ -248,7 +248,7 @@ def build_pdf_report(model, report_summary: dict | None, theme: dict,
     _split_scenario_results); definitions are always listed, outcomes
     are included only when results are passed in.
     """
-    airline = str(theme.get("airline", "WestJet"))
+    airline = str(theme.get("airline", "Aviation"))
     iata = str(theme.get("iata", ""))
     primary = colors.HexColor(theme.get("primary", "#002855"))
     surface = colors.HexColor(theme.get("surface", "#F2F4F7"))

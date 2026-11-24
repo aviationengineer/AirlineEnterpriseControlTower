@@ -1,4 +1,4 @@
-# WestJet Enterprise Aviation Control Tower — Streamlit Package
+# Enterprise Aviation Control Tower — Streamlit Package
 
 ## Purpose
 Python + Streamlit implementation of the WestJet Enterprise Aviation

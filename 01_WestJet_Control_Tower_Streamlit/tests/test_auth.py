@@ -117,7 +117,7 @@ def test_login_screen_shown_without_submit(fake_st):
     gate stays closed."""
     fake_st.secrets = {"APP_PASSWORD": TEST_PASSWORD}
     assert require_auth() is False
-    assert fake_st.titles == ["WestJet — Enterprise Aviation Control Tower"]
+    assert fake_st.titles == ["Enterprise Aviation Control Tower"]
     assert fake_st.errors == []
     assert is_authenticated() is False
 
@@ -180,4 +180,4 @@ def test_app_stops_at_gate_when_no_password_configured():
     errors = [str(getattr(el, "value", "")) for el in at.error]
     assert any(NOT_CONFIGURED in e for e in errors)
     titles = [str(getattr(el, "value", "")) for el in at.title]
-    assert "WestJet — Enterprise Aviation Control Tower" not in titles
+    assert "Enterprise Aviation Control Tower" not in titles

@@ -43,7 +43,7 @@ from data.validator import validate_all
 from services.data_quality import build_data_quality_summary
 
 st.set_page_config(
-    page_title="WestJet — Enterprise Aviation Control Tower",
+    page_title="Enterprise Aviation Control Tower",
     page_icon="✈️",
     layout="wide",
 )

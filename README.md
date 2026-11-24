@@ -1,4 +1,6 @@
-# WestJet Enterprise Aviation Intelligence & Control Tower
+# Enterprise Aviation Intelligence & Control Tower
+
+*This is a self development project.*
 
 ## Purpose
 Enterprise aviation intelligence & control tower for WestJet: 18 dashboard
@@ -33,7 +35,7 @@ engine, scenario engine, comparison engine, filters, exports; pytest
 **99 passed**) and the HTML/JS app (same 19 pages, data model, KPI
 definitions, formulas, targets, comparison logic, scenario logic,
 data-quality rules and formatting rules; `node --check` 30/30 files,
-`node tests/test.js` **23/23 checks pass** against the Python ground
+`node tests/test.js` **32/32 checks pass** against the Python ground
 truth, `node tests/smoke.js` passes). Both apps have a 19th page,
 Theme & Branding, with 8 starter airline themes (see
 `03_Shared/THEME_SYSTEM.md`). Analytics: the Streamlit app reports
@@ -42,7 +44,9 @@ secrets — see `01_WestJet_Control_Tower_Streamlit/README.md`
 (Analytics). Authentication: the Streamlit app is gated behind a
 shared password set in Streamlit secrets (`APP_PASSWORD`) — see
 `01_WestJet_Control_Tower_Streamlit/README.md` (Authentication); the
-HTML/Pages version is not gated. The four project documents are
+HTML/Pages version is gated behind a matching password screen whose
+SHA-256 hash lives in `02_WestJet_Control_Tower_HTML_JS/data/auth.json`
+— see `02_WestJet_Control_Tower_HTML_JS/README.md` (Authentication). The four project documents are
 complete in `03_Shared/`: `ARCHITECTURE.md`, `SCENARIO_ENGINE.md`,
 `DEPLOYMENT.md`, `USER_GUIDE.md`. The FX spec discrepancy is
 reconciled (see `03_Shared/SCENARIO_DEFINITIONS.md` §3.9 — the engine

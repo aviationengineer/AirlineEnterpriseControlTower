@@ -247,7 +247,7 @@
     opts = opts || {};
     var U = WJ.ui;
     var theme = opts.theme || (WJ.theme && WJ.theme.currentTheme ? WJ.theme.currentTheme() : null) ||
-      { airline: 'WestJet', iata: 'WS' };
+      { airline: 'Aviation', iata: '' };
     var meta = (ctx.data && ctx.data.metadata) || {};
     var v = ctx.validation || null;
     var generatedAt = opts.generatedAt || new Date();

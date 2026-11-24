@@ -51,9 +51,9 @@ CASH_ILLUSTRATIVE_NOTE = (
     "simulated change in operating profit to the baseline cash position."
 )
 
-APP_TITLE = "WESTJET"
+APP_TITLE = "AVIATION"
 APP_SUBTITLE = "Enterprise Aviation Control Tower"
-APP_TAGLINE = "Operations · Commercial · MRO · Finance · Data · AI"
+APP_TAGLINE = "This is a self development project"
 
 # ---------------------------------------------------------------------------
 # Themes / branding — the Theme & Branding page (19th page).

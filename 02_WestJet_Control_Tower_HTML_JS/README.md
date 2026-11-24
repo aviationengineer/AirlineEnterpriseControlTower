@@ -1,4 +1,4 @@
-# WestJet Enterprise Aviation Control Tower — HTML/JS Package
+# Enterprise Aviation Control Tower — HTML/JS Package
 
 ## Purpose
 Standalone browser implementation of the WestJet Enterprise Aviation
@@ -37,6 +37,40 @@ point the `<script>` tag in `index.html` at it. If Chart.js is
 unavailable, every chart degrades to a data table rather than a blank
 panel.
 
+## Authentication
+The app is gated behind a shared password screen (`js/auth.js`). The
+password itself is never stored in the repo: `data/auth.json` holds
+only its SHA-256 hash (`{"password_sha256": "<64 hex chars>"}`).
+
+**Setup (the password is yours to choose; it never passes through
+any chat or message):**
+1. Open `tools/make-password-hash.html` in a browser (from the Pages
+   URL or a local server — it works from `file://` too). Type the
+   password, click **Generate hash**, and copy the hash. The hash is
+   computed locally in the page; the password is never sent anywhere.
+   The same password can be reused for the Streamlit app — hash it
+   here and set it as `APP_PASSWORD` there.
+2. Put the hash into `data/auth.json` as the `password_sha256` value —
+   either edit the file in the GitHub web UI (the Pages site redeploys
+   automatically), or send the **hash** (never the password) to the
+   assistant to push.
+3. Reload the app: the password screen appears before any page or
+   data loads.
+
+**Behaviour:** a successful sign-in lasts only for the current tab
+(sessionStorage); a new tab signs in again. Sign out from the
+**Sign out** button in the header. **Fail closed:** if the hash is
+empty, missing or malformed — or `data/auth.json` cannot be loaded —
+the app shows "Authentication is not configured — set the password
+hash in data/auth.json" and blocks all content; it never falls back
+to open access.
+
+**Honest limits:** this is a client-side check only. The hash lives
+in the public repo, so use a strong password (12+ characters) — a
+short one can be brute-forced offline — and `data/sample-data.json`
+remains publicly fetchable, so the gate hides the pages, not the
+data. There is no per-user identity and no brute-force lockout.
+
 ## Data
 `data/sample-data.json` is converted from the input workbook by the
 Python core (60 months, Jan 2022–Dec 2026 in this file; the app detects
@@ -53,12 +87,16 @@ a converted-JSON upload control.
 - `index.html` — app shell (header, left navigation, DATA STATUS banner, global filters, page container)
 - `css/` — westjet-theme.css (tokens), dashboard.css, responsive.css
 - `js/` — data-loader.js, data-validator.js, kpi-engine.js,
-  comparison-engine.js, scenario-engine.js, charts.js, filters.js, app.js
+  comparison-engine.js, scenario-engine.js, charts.js, filters.js,
+  auth.js (password gate), app.js
 - `js/dashboards/` — one module per page (18): executive, flight_ops, mro,
   passenger, revenue, network, people, baggage, cargo, ground, fuel,
   finance, ancillary, data_platform, ai_products, governance, simulator,
   outcome
-- `data/` — sample-data.json (generated; do not edit)
+- `data/` — sample-data.json (generated; do not edit), auth.json
+  (password SHA-256 hash; empty until set — see Authentication)
+- `tools/` — make-password-hash.html (hash helper; unlinked from the
+  navigation, safe to deploy)
 - `tests/` — test.js (Node verification vs Python ground truth),
   smoke.js (headless render smoke test, DOM stub, no browser needed)
 
@@ -140,8 +178,8 @@ WestJet synthetic).
 
 ## Verification
 ```sh
-for f in js/*.js js/dashboards/*.js tests/*.js; do node --check "$f"; done   # 30 files
-node tests/test.js    # 23 checks
+for f in js/*.js js/dashboards/*.js tests/*.js; do node --check "$f"; done   # 31 files
+node tests/test.js    # 32 checks
 node tests/smoke.js   # renders all 19 pages headlessly
 ```
 `tests/test.js` loads `data/sample-data.json`, runs the JS KPI/scenario
@@ -157,13 +195,16 @@ engines and asserts against the Python-generated ground truth:
 - comparison (Dec 2026 YoY), validation block (Warning, 5 warnings),
   input clamping, route ranking;
 - theme system (8 starter themes validate, `applyTheme` returns the
-  CSS variables, custom-add validation rejects bad hex / URL / IATA).
-Result on 2026-11-08: **all 23 checks pass, no mismatches found**
-(`node --check`: 30/30 files pass). `tests/smoke.js` renders all 19
+  CSS variables, custom-add validation rejects bad hex / URL / IATA);
+- authentication gate (SHA-256 vectors, correct/wrong password,
+  empty/missing hash blocks fail-closed, session flag persists and
+  sign-out clears it, login flow via the overlay).
+Result on 2026-11-09: **all 32 checks pass, no mismatches found**
+(`node --check`: 31/31 files pass). `tests/smoke.js` renders all 19
 pages, applies a Fuel +20% scenario and checks the Simulator/Outcome
 pages, applies a theme (Emirates) and checks the header brand follows
 it, with no runtime errors. The Streamlit package independently
-verifies the same ground truth (pytest, 79 tests) — see its README.
+verifies the same ground truth (pytest, 99 tests) — see its README.
 One item is **not** verified: a real browser render of the HTML app
 (no live-browser access in the verification pass); the headless smoke
 test covers page rendering without a browser.
