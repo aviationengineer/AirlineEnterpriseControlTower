@@ -68,3 +68,25 @@ carries the live flow.
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Qatar Airways expansion (2026-12-10)
+
+- **Departments:** `departments.py` — 22 Qatar Airways departments /
+  105 sub-departments (incl. Cargo, Qatar Aircraft Catering Company,
+  Qatar Duty Free, Qatar Aviation Services, Qatar Executive, Qatar
+  Airways Holidays, United Media International, Qatar Distribution
+  Company). Shown on the dashboard and used as intake/filter options.
+- **Portfolio:** 76 seeded projects — 39 Lean Six Sigma, 33 AI Adoption,
+  4 LSS belt training programmes (Yellow, Green, Black, Master Black
+  Belt) — every department has ≥3 projects. AI ideas benchmarked from
+  industry examples (predictive maintenance, virtual agents, fuel/route
+  and crew optimisation, Smart Gating, GenAI disruption messages, AI
+  pricing, baggage prediction, cargo document AI, manual assistants).
+  All opportunity $ figures are illustrative estimates.
+- **Excel/CSV:** dashboard "Download Excel" generates
+  `EPMO_Project_Registry.xlsx` (Project_Registry, Departments,
+  Opportunities_Summary). Committed CSV masters in `data/`:
+  `projects_registry.csv`, `departments.csv`,
+  `opportunities_summary.csv` (binary xlsx is generated, not committed).
+- Store merges new seed projects into existing `data/projects.json`
+  without wiping user edits.

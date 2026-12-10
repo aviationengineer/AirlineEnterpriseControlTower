@@ -20,6 +20,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from auth import ALL_SCREENS, AuthService
+from departments import DEPARTMENT_NAMES, DEPARTMENTS, taxonomy_rows
+from export import excel_bytes, opportunity_summary, portfolio_totals
 from finance import FinanceEngine
 from models import (DMAIC_PHASES, WASTES, Belt, BenefitCase, Charter,
                     Methodology, Project, RaidItem, Sipoc, Stage, Task)
@@ -54,9 +56,8 @@ st.markdown("""
 </style>""", unsafe_allow_html=True)
 
 FIN = FinanceEngine()
-BUS = ["Finance", "Operations", "Engineering & Maintenance",
-       "Customer Experience", "Flight Operations", "Cargo",
-       "Data & Analytics", "Enabling Units (IT/HR)", "Commercial"]
+BUS = DEPARTMENT_NAMES  # Qatar Airways departments (see departments.py)
+CATEGORIES = ["Lean Six Sigma", "AI Adoption", "LSS Training"]
 
 
 def store() -> PortfolioStore:
@@ -151,9 +152,55 @@ def page_dashboard(user) -> None:
     ])
 
     projects = s.all()
+    totals = portfolio_totals(projects)
+    st.subheader("Opportunity Summary (illustrative estimates)")
+    kpi_cards([
+        ("Total Estimated Opportunity / yr", money(totals["annual_opportunity"]),
+         f"{totals['total_projects']} projects · {totals['departments_covered']} departments"),
+        ("3-Yr Net Benefit (est.)", money(totals["net_3yr"]), "after costs, NPV in Excel export"),
+        ("AI Adoption Projects", str(totals["ai_projects"]), "across departments"),
+        ("Lean Six Sigma Projects", str(totals["lss_projects"]), "DMAIC/DMADV/Kaizen/Lean"),
+        ("LSS Belt Training", str(totals["training_projects"]),
+         "Yellow · Green · Black · Master Black Belt"),
+    ])
+    summary = pd.DataFrame(opportunity_summary(projects))
+    c1, c2 = st.columns(2)
+    with c1:
+        fig = px.bar(summary.sort_values("Est. Annual Opportunity ($)"),
+                     x="Est. Annual Opportunity ($)", y="Department",
+                     orientation="h", title="Estimated annual opportunity by department ($)")
+        fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
+                          plot_bgcolor="rgba(0,0,0,0)", font_color="#d7e5f5",
+                          height=560)
+        st.plotly_chart(fig, use_container_width=True)
+    with c2:
+        split = pd.DataFrame([
+            {"Category": "AI Adoption", "Projects": totals["ai_projects"]},
+            {"Category": "Lean Six Sigma", "Projects": totals["lss_projects"]},
+            {"Category": "LSS Training", "Projects": totals["training_projects"]}])
+        fig = px.pie(split, names="Category", values="Projects",
+                     title="Portfolio split — AI vs LSS vs Belt Training")
+        fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
+                          plot_bgcolor="rgba(0,0,0,0)", font_color="#d7e5f5")
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(summary, use_container_width=True, hide_index=True)
+    with st.expander("🏢 Qatar Airways Departments & Sub-Departments "
+                     f"({len(DEPARTMENTS)} departments)"):
+        st.dataframe(pd.DataFrame(taxonomy_rows()),
+                     use_container_width=True, hide_index=True)
+    try:
+        st.download_button(
+            "⬇️ Download Excel — EPMO Project Registry "
+            "(registry + departments + opportunities)",
+            data=excel_bytes(projects),
+            file_name="EPMO_Project_Registry.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    except Exception as exc:  # noqa: BLE001
+        st.error(f"Excel export unavailable: {exc}")
+
     f1, f2, f3, f4, f5 = st.columns(5)
-    bu = f1.selectbox("Business Unit", ["All"] + sorted(
-        {p.charter.business_unit for p in projects}))
+    bu = f1.selectbox("Department / Business Unit", ["All"] + sorted(
+        {p.charter.department or p.charter.business_unit for p in projects}))
     meth = f2.selectbox("Methodology", ["All"] +
                         [m.value for m in Methodology])
     stage = f3.selectbox("Stage Gate Status", ["All"] +
@@ -167,7 +214,9 @@ def page_dashboard(user) -> None:
         m = FIN.metrics(p.benefits)
         rows.append({
             "Project ID": p.project_id, "Project Title": p.title,
-            "Business Unit": p.charter.business_unit,
+            "Category": p.charter.category,
+            "Business Unit": p.charter.department or p.charter.business_unit,
+            "Sub-Department": p.charter.sub_department,
             "Methodology": p.charter.methodology,
             "Belt Lead": p.charter.belt_lead,
             "Projected Net Benefit ($)": round(m.net_benefit_3yr),
@@ -251,8 +300,17 @@ def page_intake(user) -> None:
         d["requestor"] = c1.text_input("Requestor Name",
                                        d.get("requestor", user.username))
         d["business_unit"] = c2.selectbox(
-            "Business Unit / Department", BUS,
+            "Qatar Airways Department", BUS,
             index=BUS.index(d["business_unit"]) if d.get("business_unit") in BUS else 0)
+        subs = DEPARTMENTS.get(d["business_unit"], [])
+        d["sub_department"] = c1.selectbox(
+            "Sub-Department", subs,
+            index=subs.index(d["sub_department"])
+            if d.get("sub_department") in subs else 0)
+        d["category"] = c2.selectbox(
+            "Project Category", CATEGORIES,
+            index=CATEGORIES.index(d["category"])
+            if d.get("category") in CATEGORIES else 0)
         d["sponsor"] = c1.text_input("Project Sponsor", d.get("sponsor", ""))
         d["process_owner"] = c2.text_input("Process Owner",
                                            d.get("process_owner", ""))
@@ -320,6 +378,9 @@ def page_intake(user) -> None:
         p.charter = Charter(
             title=d["title"], requestor=d.get("requestor", user.username),
             business_unit=d.get("business_unit", BUS[0]),
+            department=d.get("business_unit", BUS[0]),
+            sub_department=d.get("sub_department", ""),
+            category=d.get("category", "Lean Six Sigma"),
             sponsor=d.get("sponsor", ""), process_owner=d.get("process_owner", ""),
             start_date=d.get("start_date", ""), end_date=d.get("end_date", ""),
             methodology=d.get("methodology", Methodology.DMAIC.value),

@@ -1,10 +1,34 @@
-"""Seed portfolio — 6 realistic enterprise projects across all stages."""
+"""Seed portfolio — 6 flagship projects + expanded Qatar Airways
+department portfolio (LSS + AI adoption + belt training programmes).
+Opportunity estimates are illustrative."""
 from __future__ import annotations
 
 from models import (BenefitCase, Charter, Evaluation, Project, RaidItem,
                     SignOff, Sipoc, Stage, Task)
 from finance import FinanceEngine
 from scoring import ScoringEngine
+from seed_ideas import IDEAS, TRAINING_DEPARTMENT, TRAINING_IDEAS
+
+# flagship business unit -> (department, sub-department)
+_FLAGSHIP_DEPT = {
+    "EPMO-2026-001": ("Finance", "Accounting & Reporting"),
+    "EPMO-2026-002": ("Operations Control & Hub Management",
+                      "Turnaround Management"),
+    "EPMO-2026-003": ("Engineering & Maintenance",
+                      "Maintenance Planning & Control"),
+    "EPMO-2026-004": ("Loyalty & Customer Experience",
+                      "Digital Customer Channels (App / Web)"),
+    "EPMO-2026-005": ("Flight Operations", "Crew Planning & Rostering"),
+    "EPMO-2026-006": ("Cargo & Logistics", "Cargo Operations & Warehousing"),
+}
+_STAGE_CYCLE = [Stage.SUBMITTED.value, Stage.UNDER_EVALUATION.value,
+                Stage.DRAFT.value, Stage.PENDING_SPONSOR.value,
+                Stage.APPROVED.value, Stage.SUBMITTED.value,
+                Stage.UNDER_EVALUATION.value, Stage.ON_HOLD.value]
+_BELT_LEADS = {"Yellow Belt": "Yellow Belt — Cohort Lead",
+               "Green Belt": "Green Belt — Project Lead",
+               "Black Belt": "Black Belt — Programme Lead",
+               "Master Black Belt": "Master Black Belt — E. Ullah"}
 
 
 def _finish(p: Project, scores: dict | None = None) -> Project:
@@ -281,4 +305,113 @@ def seed_projects() -> list[Project]:
                              finance_partner="Finance BP — M. Chen")
     p.log("specialist", "Submitted", "Kaizen intake submitted.")
     projects.append(_finish(p))
+
+    for p in projects:
+        dept, sub = _FLAGSHIP_DEPT[p.project_id]
+        p.charter.department, p.charter.sub_department = dept, sub
+        p.charter.category = "Lean Six Sigma"
+    projects.extend(_expanded_projects(start=len(projects) + 1))
     return projects
+
+
+def _expanded_projects(start: int) -> list[Project]:
+    """Generate projects from the structured idea bank (all departments)."""
+    out: list[Project] = []
+    n = start
+    entries = [(dept, idea) for dept, ideas in IDEAS.items()
+               for idea in ideas]
+    entries += [(TRAINING_DEPARTMENT, idea) for idea in TRAINING_IDEAS]
+    for i, (dept, (title, sub, category, methodology, belt,
+                   annual_k, impl_k, note)) in enumerate(entries):
+        annual, impl = annual_k * 1000.0, impl_k * 1000.0
+        stage = _STAGE_CYCLE[i % len(_STAGE_CYCLE)]
+        # split hard benefit: AI/training lean revenue+avoidance mix
+        if category == "AI Adoption":
+            benefits = BenefitCase(
+                cost_reduction=annual * 0.55, cost_avoidance=annual * 0.20,
+                revenue_uplift=annual * 0.25, implementation_cost=impl,
+                maintenance_cost=impl * 0.18, hours_saved=annual / 90.0,
+                cycle_time_reduction_pct=30, error_reduction_pct=45,
+                nps_lift=3, finance_partner="Finance BP — EPMO",
+                finance_validated=stage in (Stage.APPROVED.value,
+                                            Stage.PENDING_SPONSOR.value))
+        elif category == "LSS Training":
+            benefits = BenefitCase(
+                cost_reduction=annual * 0.70, cost_avoidance=annual * 0.30,
+                implementation_cost=impl, maintenance_cost=impl * 0.25,
+                hours_saved=annual / 70.0, cycle_time_reduction_pct=20,
+                error_reduction_pct=35, nps_lift=2,
+                finance_partner="Finance BP — EPMO", finance_validated=True)
+        else:
+            benefits = BenefitCase(
+                cost_reduction=annual * 0.75, cost_avoidance=annual * 0.15,
+                revenue_uplift=annual * 0.10, implementation_cost=impl,
+                maintenance_cost=impl * 0.12, hours_saved=annual / 110.0,
+                cycle_time_reduction_pct=35, error_reduction_pct=50,
+                nps_lift=2, finance_partner="Finance BP — EPMO",
+                finance_validated=stage == Stage.APPROVED.value)
+        if stage == Stage.APPROVED.value:
+            benefits.realized_by_month = {
+                "2026-10": round(annual / 12 * 0.35),
+                "2026-11": round(annual / 12 * 0.5)}
+        p = Project(project_id=f"EPMO-2026-{n:03d}", stage=stage,
+                    dmaic_phase="Improve" if stage == Stage.APPROVED.value
+                    else "Define",
+                    effort_score=round(min(5.0, 1.5 + impl_k / 500.0), 1),
+                    impact_score=round(min(5.0, 2.0 + annual_k / 1600.0), 1))
+        p.charter = Charter(
+            title=title, requestor="lead", business_unit=dept,
+            department=dept, sub_department=sub, category=category,
+            sponsor=f"VP, {dept}", process_owner=f"Manager, {sub}",
+            start_date="2027-01-15", end_date="2027-12-31",
+            methodology=methodology, belt_required=belt,
+            belt_lead=_BELT_LEADS[belt],
+            problem_statement=f"Opportunity (illustrative estimate): {note} "
+                              f"Estimated annual hard benefit "
+                              f"${annual:,.0f} in {sub}.",
+            goal_statement=f"Deliver {title} in {dept} ({sub}) during 2027; "
+                           f"realise ≥80% of estimated annual benefit "
+                           f"(${annual:,.0f}) within 12 months of launch.",
+            in_scope=f"{sub} processes and systems",
+            out_of_scope="Unrelated departmental scope",
+            sipoc=Sipoc(dept, "Operational data, process inputs",
+                        f"{sub} core process", "Improved service / savings",
+                        "Customers, Finance, EPMO"),
+            ctq="Quality, cost and cycle time of " + sub,
+            baseline_dpmo=15000, sigma_level=2.5, cycle_time_days=7,
+            process_capacity="Department scale",
+            wastes={"Waiting": "Queue / hand-off delays",
+                    "Defects": "Rework and error correction",
+                    "Extra-Processing": "Manual work automation can remove"})
+        p.benefits = benefits
+        if stage in (Stage.APPROVED.value, Stage.PENDING_SPONSOR.value):
+            p.signoff = SignOff(f"VP, {dept}", "Vice President",
+                                "2026-12-01T09:00:00", True)
+            if stage == Stage.APPROVED.value:
+                p.signoff.owner_name = f"Manager, {sub}"
+                p.signoff.owner_title = "Process Owner"
+                p.signoff.owner_signed_at = "2026-12-02T09:00:00"
+                p.signoff.owner_attested = True
+                p.tasks = [Task(title="Pilot / first release", owner="lead",
+                                due_date="2027-03-31", pct_complete=40,
+                                phase="Improve"),
+                           Task(title="Control plan & benefit tracking",
+                                owner="specialist", due_date="2027-06-30",
+                                pct_complete=10, phase="Control")]
+                p.gate_checklist = {"Define: charter signed": True,
+                                    "Measure: baseline validated": True,
+                                    "Analyze: root causes confirmed": True,
+                                    "Improve: pilot results reviewed": False,
+                                    "Control: control plan in place": False}
+        p.log("lead", "Seeded", f"{category} opportunity — {dept} / {sub} "
+                                "(illustrative estimate).")
+        # deterministic pseudo-varied scoring
+        base = 3 + (1 if annual_k >= 1500 else 0)
+        scores = {"strategic_alignment": min(5, base + (i % 2)),
+                  "financial_roi": min(5, base + (1 if annual_k >= 900 else 0)),
+                  "feasibility": 3 + (i % 3 == 0),
+                  "customer_impact": 3 + (category == "AI Adoption"),
+                  "resource_readiness": 3 + (i % 4 == 0)}
+        out.append(_finish(p, scores))
+        n += 1
+    return out

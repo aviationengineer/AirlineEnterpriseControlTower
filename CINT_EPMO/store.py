@@ -17,10 +17,16 @@ class PortfolioStore:
         self.path = path or DEFAULT_PATH
         self.finance = FinanceEngine()
         self.projects: dict[str, Project] = {}
-        if not self._load() and use_seed:
-            for p in seed_projects():
+        loaded = self._load()
+        if use_seed:
+            # Merge any seed projects missing from the persisted file so
+            # portfolio expansions appear without wiping user edits.
+            missing = [p for p in seed_projects()
+                       if p.project_id not in self.projects]
+            for p in missing:
                 self.projects[p.project_id] = p
-            self.save()
+            if missing or not loaded:
+                self.save()
 
     # -- persistence ------------------------------------------------------ #
     def _load(self) -> bool:

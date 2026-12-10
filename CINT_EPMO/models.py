@@ -72,6 +72,9 @@ class Charter:
     title: str = ""
     requestor: str = ""
     business_unit: str = ""
+    department: str = ""        # Qatar Airways department (taxonomy)
+    sub_department: str = ""
+    category: str = "Lean Six Sigma"  # Lean Six Sigma | AI Adoption | LSS Training
     sponsor: str = ""
     process_owner: str = ""
     start_date: str = ""
