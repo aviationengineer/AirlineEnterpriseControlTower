@@ -1,0 +1,741 @@
+[
+ {
+  "project_id": "EPMO-2026-001",
+  "charter": {
+   "title": "Invoice-to-Pay Cycle Time Reduction",
+   "requestor": "lead",
+   "business_unit": "Finance",
+   "sponsor": "VP Finance",
+   "process_owner": "AP Manager",
+   "start_date": "2027-01-15",
+   "end_date": "2027-06-30",
+   "methodology": "DMAIC",
+   "belt_required": "Green Belt",
+   "belt_lead": "Green Belt \u2014 A. Rahman",
+   "problem_statement": "What: 18% of supplier invoices paid late. Where/when: AP shared services, monthly close. Magnitude: $420k/yr in late fees and lost early-pay discounts.",
+   "goal_statement": "Reduce invoice cycle time from 23 to 10 days by 2027-06-30; late payments below 3%.",
+   "in_scope": "PO and non-PO invoices, three-way match",
+   "out_of_scope": "Treasury payment runs, supplier onboarding",
+   "sipoc": {
+    "suppliers": "Suppliers, Procurement",
+    "inputs": "Invoices, POs, GRNs",
+    "process": "Receive \u2192 match \u2192 approve \u2192 pay",
+    "outputs": "Paid invoices, remittance advice",
+    "customers": "Suppliers, Finance, auditors"
+   },
+   "ctq": "On-time, accurate payment",
+   "baseline_dpmo": 18200,
+   "sigma_level": 2.4,
+   "cycle_time_days": 23,
+   "process_capacity": "14,000 invoices/month",
+   "wastes": {
+    "Waiting": "Approvals queue 9 days average",
+    "Defects": "11% first-pass match failure",
+    "Extra-Processing": "Duplicate manual keying"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 420000,
+   "cost_avoidance": 80000,
+   "revenue_uplift": 0.0,
+   "working_capital": 0.0,
+   "implementation_cost": 150000,
+   "maintenance_cost": 30000,
+   "hours_saved": 3200,
+   "cycle_time_reduction_pct": 57,
+   "error_reduction_pct": 60,
+   "nps_lift": 4,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 J. Lee",
+   "finance_validated": false,
+   "phasing": {
+    "Y1Q1": 50000.0,
+    "Y1Q2": 50000.0,
+    "Y1Q3": 50000.0,
+    "Y1Q4": 50000.0,
+    "Y2Q1": 125000.0,
+    "Y2Q2": 125000.0,
+    "Y2Q3": 125000.0,
+    "Y2Q4": 125000.0,
+    "Y3Q1": 125000.0,
+    "Y3Q2": 125000.0,
+    "Y3Q3": 125000.0,
+    "Y3Q4": 125000.0
+   },
+   "realized_by_month": {}
+  },
+  "evaluation": {
+   "strategic_alignment": 3,
+   "financial_roi": 3,
+   "feasibility": 3,
+   "customer_impact": 3,
+   "resource_readiness": 3,
+   "composite_score": 0.0,
+   "tier": "Unrated",
+   "reviewer": "",
+   "notes": "",
+   "evaluated_at": ""
+  },
+  "signoff": {
+   "sponsor_name": "",
+   "sponsor_title": "",
+   "sponsor_signed_at": "",
+   "sponsor_attested": false,
+   "owner_name": "",
+   "owner_title": "",
+   "owner_signed_at": "",
+   "owner_attested": false
+  },
+  "stage": "Draft",
+  "dmaic_phase": "Define",
+  "gate_checklist": {},
+  "tasks": [],
+  "raid": [],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "lead",
+    "action": "Created",
+    "detail": "Draft intake started.",
+    "score": null
+   }
+  ],
+  "effort_score": 2.5,
+  "impact_score": 3.0,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ },
+ {
+  "project_id": "EPMO-2026-002",
+  "charter": {
+   "title": "Aircraft Turnaround Delay Reduction (Hub Operations)",
+   "requestor": "specialist",
+   "business_unit": "Operations",
+   "sponsor": "VP Operations",
+   "process_owner": "Hub Control Manager",
+   "start_date": "2027-02-01",
+   "end_date": "2027-10-31",
+   "methodology": "DMAIC",
+   "belt_required": "Black Belt",
+   "belt_lead": "Black Belt \u2014 S. Okafor",
+   "problem_statement": "What: 22% of hub departures delayed >15 min. Where/when: main hub, evening bank. Magnitude: 1,900 delay minutes/month, ~$2.1M/yr knock-on cost.",
+   "goal_statement": "Cut turnaround delay minutes 40% by 2027-10-31; OTP +3 pts.",
+   "in_scope": "Turnaround critical path: fuel, catering, cleaning, boarding",
+   "out_of_scope": "ATC slots, weather disruption handling",
+   "sipoc": {
+    "suppliers": "Fuel, catering, ground handling",
+    "inputs": "Aircraft, crew, loads",
+    "process": "Arrival \u2192 service \u2192 boarding \u2192 pushback",
+    "outputs": "On-time departure",
+    "customers": "Passengers, network control"
+   },
+   "ctq": "On-time departure (D0/D15)",
+   "baseline_dpmo": 22000,
+   "sigma_level": 2.2,
+   "cycle_time_days": 0.04,
+   "process_capacity": "210 turns/day",
+   "wastes": {
+    "Waiting": "Fuel bowser waits avg 12 min",
+    "Transportation": "Equipment staged across piers",
+    "Motion": "Crew walking to remote stands"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 1400000,
+   "cost_avoidance": 500000,
+   "revenue_uplift": 700000,
+   "working_capital": 0.0,
+   "implementation_cost": 650000,
+   "maintenance_cost": 120000,
+   "hours_saved": 5600,
+   "cycle_time_reduction_pct": 25,
+   "error_reduction_pct": 35,
+   "nps_lift": 6,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 M. Chen",
+   "finance_validated": true,
+   "phasing": {
+    "Y1Q1": 260000.0,
+    "Y1Q2": 260000.0,
+    "Y1Q3": 260000.0,
+    "Y1Q4": 260000.0,
+    "Y2Q1": 650000.0,
+    "Y2Q2": 650000.0,
+    "Y2Q3": 650000.0,
+    "Y2Q4": 650000.0,
+    "Y3Q1": 650000.0,
+    "Y3Q2": 650000.0,
+    "Y3Q3": 650000.0,
+    "Y3Q4": 650000.0
+   },
+   "realized_by_month": {}
+  },
+  "evaluation": {
+   "strategic_alignment": 5,
+   "financial_roi": 5,
+   "feasibility": 3,
+   "customer_impact": 5,
+   "resource_readiness": 3,
+   "composite_score": 86.0,
+   "tier": "Tier 1 Strategic",
+   "reviewer": "manager",
+   "notes": "Seed evaluation.",
+   "evaluated_at": "2026-12-10T22:27:09"
+  },
+  "signoff": {
+   "sponsor_name": "",
+   "sponsor_title": "",
+   "sponsor_signed_at": "",
+   "sponsor_attested": false,
+   "owner_name": "",
+   "owner_title": "",
+   "owner_signed_at": "",
+   "owner_attested": false
+  },
+  "stage": "Under Evaluation",
+  "dmaic_phase": "Define",
+  "gate_checklist": {},
+  "tasks": [],
+  "raid": [],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "specialist",
+    "action": "Submitted",
+    "detail": "Intake + benefit case submitted.",
+    "score": null
+   },
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "manager",
+    "action": "Evaluation started",
+    "detail": "EPMO review board.",
+    "score": null
+   }
+  ],
+  "effort_score": 4.0,
+  "impact_score": 4.5,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ },
+ {
+  "project_id": "EPMO-2026-003",
+  "charter": {
+   "title": "Maintenance Parts Inventory Optimisation (MRO)",
+   "requestor": "lead",
+   "business_unit": "Engineering & Maintenance",
+   "sponsor": "VP Engineering",
+   "process_owner": "Supply Chain Manager",
+   "start_date": "2027-01-01",
+   "end_date": "2027-09-30",
+   "methodology": "Lean Waste Elimination",
+   "belt_required": "Black Belt",
+   "belt_lead": "Black Belt \u2014 R. Patel",
+   "problem_statement": "What: $38M slow-moving rotable inventory, 9% stock-outs on AOG-critical parts. Magnitude: $3.2M/yr carrying cost + AOG lease fees.",
+   "goal_statement": "Release $8M working capital and halve AOG stock-outs by 2027-09-30.",
+   "in_scope": "Rotables planning, min/max, pooling",
+   "out_of_scope": "Engine shop-visit contracts",
+   "sipoc": {
+    "suppliers": "OEMs, repair vendors",
+    "inputs": "Parts, demand history",
+    "process": "Forecast \u2192 stock \u2192 issue \u2192 repair loop",
+    "outputs": "Available serviceable parts",
+    "customers": "Line maintenance, planning"
+   },
+   "ctq": "Part available at first demand",
+   "baseline_dpmo": 9100,
+   "sigma_level": 2.8,
+   "cycle_time_days": 14,
+   "process_capacity": "62,000 SKUs",
+   "wastes": {
+    "Inventory": "$38M slow-moving stock",
+    "Waiting": "AOG waits avg 26 hrs",
+    "Transportation": "Inter-station expedites weekly"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 1100000,
+   "cost_avoidance": 900000,
+   "revenue_uplift": 0.0,
+   "working_capital": 8000000,
+   "implementation_cost": 480000,
+   "maintenance_cost": 90000,
+   "hours_saved": 2400,
+   "cycle_time_reduction_pct": 40,
+   "error_reduction_pct": 45,
+   "nps_lift": 2,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 J. Lee",
+   "finance_validated": true,
+   "phasing": {
+    "Y1Q1": 200000.0,
+    "Y1Q2": 200000.0,
+    "Y1Q3": 200000.0,
+    "Y1Q4": 200000.0,
+    "Y2Q1": 500000.0,
+    "Y2Q2": 500000.0,
+    "Y2Q3": 500000.0,
+    "Y2Q4": 500000.0,
+    "Y3Q1": 500000.0,
+    "Y3Q2": 500000.0,
+    "Y3Q3": 500000.0,
+    "Y3Q4": 500000.0
+   },
+   "realized_by_month": {}
+  },
+  "evaluation": {
+   "strategic_alignment": 4,
+   "financial_roi": 5,
+   "feasibility": 4,
+   "customer_impact": 4,
+   "resource_readiness": 4,
+   "composite_score": 85.0,
+   "tier": "Tier 1 Strategic",
+   "reviewer": "manager",
+   "notes": "Seed evaluation.",
+   "evaluated_at": "2026-12-10T22:27:09"
+  },
+  "signoff": {
+   "sponsor_name": "VP Engineering",
+   "sponsor_title": "Vice President, Engineering",
+   "sponsor_signed_at": "2026-12-08T10:00:00",
+   "sponsor_attested": true,
+   "owner_name": "",
+   "owner_title": "",
+   "owner_signed_at": "",
+   "owner_attested": false
+  },
+  "stage": "Pending Sponsor Sign-off",
+  "dmaic_phase": "Define",
+  "gate_checklist": {},
+  "tasks": [],
+  "raid": [],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "manager",
+    "action": "Approved at stage-gate",
+    "detail": "Routed to sponsor sign-off.",
+    "score": 84.0
+   },
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "sponsor",
+    "action": "Sponsor signed",
+    "detail": "Awaiting process-owner sign-off.",
+    "score": null
+   }
+  ],
+  "effort_score": 3.5,
+  "impact_score": 4.0,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ },
+ {
+  "project_id": "EPMO-2026-004",
+  "charter": {
+   "title": "Digital Check-in & Bag-Drop Adoption (Customer Experience)",
+   "requestor": "manager",
+   "business_unit": "Customer Experience",
+   "sponsor": "Chief Customer Officer",
+   "process_owner": "Airport Ops Manager",
+   "start_date": "2026-08-01",
+   "end_date": "2027-04-30",
+   "methodology": "DMADV",
+   "belt_required": "Black Belt",
+   "belt_lead": "Master Black Belt \u2014 E. Ullah",
+   "problem_statement": "What: only 41% digital check-in; queue times 35 min peak. Magnitude: $2.8M/yr staffing + NPS drag.",
+   "goal_statement": "70% digital adoption, queue <10 min by 2027-04-30.",
+   "in_scope": "App/web check-in, self bag-drop at 6 stations",
+   "out_of_scope": "Loyalty programme redesign",
+   "sipoc": {
+    "suppliers": "Passengers, DCS vendor",
+    "inputs": "Bookings, documents",
+    "process": "Check-in \u2192 bag-drop \u2192 security",
+    "outputs": "Boarding pass, tagged bags",
+    "customers": "Passengers, airports"
+   },
+   "ctq": "Frictionless departure",
+   "baseline_dpmo": 31000,
+   "sigma_level": 2.0,
+   "cycle_time_days": 0.02,
+   "process_capacity": "48,000 pax/day",
+   "wastes": {
+    "Waiting": "35-min peak queues",
+    "Non-Utilized Talent": "Agents on routine transactions",
+    "Defects": "Bag-tag errors 1.8%"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 1900000,
+   "cost_avoidance": 0.0,
+   "revenue_uplift": 1200000,
+   "working_capital": 0.0,
+   "implementation_cost": 1100000,
+   "maintenance_cost": 240000,
+   "hours_saved": 11000,
+   "cycle_time_reduction_pct": 70,
+   "error_reduction_pct": 65,
+   "nps_lift": 9,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 M. Chen",
+   "finance_validated": true,
+   "phasing": {
+    "Y1Q1": 310000.0,
+    "Y1Q2": 310000.0,
+    "Y1Q3": 310000.0,
+    "Y1Q4": 310000.0,
+    "Y2Q1": 775000.0,
+    "Y2Q2": 775000.0,
+    "Y2Q3": 775000.0,
+    "Y2Q4": 775000.0,
+    "Y3Q1": 775000.0,
+    "Y3Q2": 775000.0,
+    "Y3Q3": 775000.0,
+    "Y3Q4": 775000.0
+   },
+   "realized_by_month": {
+    "2026-09": 62000,
+    "2026-10": 95000,
+    "2026-11": 141000
+   }
+  },
+  "evaluation": {
+   "strategic_alignment": 5,
+   "financial_roi": 4,
+   "feasibility": 4,
+   "customer_impact": 5,
+   "resource_readiness": 4,
+   "composite_score": 88.0,
+   "tier": "Tier 1 Strategic",
+   "reviewer": "manager",
+   "notes": "Seed evaluation.",
+   "evaluated_at": "2026-12-10T22:27:09"
+  },
+  "signoff": {
+   "sponsor_name": "Chief Customer Officer",
+   "sponsor_title": "CCO",
+   "sponsor_signed_at": "2026-07-20T09:00:00",
+   "sponsor_attested": true,
+   "owner_name": "Airport Ops Manager",
+   "owner_title": "Manager, Airport Operations",
+   "owner_signed_at": "2026-07-21T09:00:00",
+   "owner_attested": true
+  },
+  "stage": "Approved / Active",
+  "dmaic_phase": "Improve",
+  "gate_checklist": {
+   "Define: charter signed": true,
+   "Measure: baseline validated": true,
+   "Analyze: root causes confirmed": true,
+   "Improve: pilot results reviewed": false,
+   "Control: control plan in place": false
+  },
+  "tasks": [
+   {
+    "task_id": "1c0aa76e",
+    "title": "Pilot self bag-drop \u2014 Station 1",
+    "owner": "lead",
+    "due_date": "2026-12-20",
+    "pct_complete": 80,
+    "phase": "Improve"
+   },
+   {
+    "task_id": "6bf39457",
+    "title": "App check-in UX release 2",
+    "owner": "specialist",
+    "due_date": "2027-01-15",
+    "pct_complete": 45,
+    "phase": "Improve"
+   },
+   {
+    "task_id": "ceb207d8",
+    "title": "Control plan & SPC dashboard",
+    "owner": "lead",
+    "due_date": "2027-03-01",
+    "pct_complete": 10,
+    "phase": "Control"
+   }
+  ],
+  "raid": [
+   {
+    "raid_id": "3025d8a9",
+    "kind": "Risk",
+    "description": "Airport authority approval for bag-drop footprint delayed",
+    "severity": "High",
+    "owner": "manager",
+    "mitigation": "Weekly authority steering; fallback counters",
+    "status": "Open"
+   },
+   {
+    "raid_id": "b6212ce8",
+    "kind": "Dependency",
+    "description": "DCS vendor API release",
+    "severity": "Medium",
+    "owner": "specialist",
+    "mitigation": "Contract milestone + test harness",
+    "status": "Open"
+   }
+  ],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "manager",
+    "action": "Approved / Active",
+    "detail": "Both sign-offs captured.",
+    "score": null
+   }
+  ],
+  "effort_score": 4.5,
+  "impact_score": 5.0,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ },
+ {
+  "project_id": "EPMO-2026-005",
+  "charter": {
+   "title": "Crew Roster Disruption Cost Reduction",
+   "requestor": "lead",
+   "business_unit": "Flight Operations",
+   "sponsor": "VP Flight Operations",
+   "process_owner": "Crew Planning Manager",
+   "start_date": "2026-11-01",
+   "end_date": "2027-07-31",
+   "methodology": "DMAIC",
+   "belt_required": "Green Belt",
+   "belt_lead": "Green Belt \u2014 D. Novak",
+   "problem_statement": "What: reserve call-outs 14% above plan. Magnitude: $1.6M/yr overtime and hotel costs.",
+   "goal_statement": "Reserve utilisation within 5% of plan by 2027-07-31.",
+   "in_scope": "Reserve sizing, standby rules, fatigue screening",
+   "out_of_scope": "CBA renegotiation",
+   "sipoc": {
+    "suppliers": "Network planning, crew",
+    "inputs": "Pairings, availability",
+    "process": "Roster \u2192 operate \u2192 recover",
+    "outputs": "Crewed flights",
+    "customers": "Operations control, crew"
+   },
+   "ctq": "Legal, rested crew on every flight",
+   "baseline_dpmo": 12500,
+   "sigma_level": 2.6,
+   "cycle_time_days": 28,
+   "process_capacity": "3,400 crew",
+   "wastes": {
+    "Waiting": "Standby crew idle then rushed",
+    "Overproduction": "Over-reserving low-risk bases",
+    "Defects": "Illegal roster publications 0.9%"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 1050000,
+   "cost_avoidance": 350000,
+   "revenue_uplift": 0.0,
+   "working_capital": 0.0,
+   "implementation_cost": 320000,
+   "maintenance_cost": 70000,
+   "hours_saved": 1800,
+   "cycle_time_reduction_pct": 20,
+   "error_reduction_pct": 50,
+   "nps_lift": 1,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 J. Lee",
+   "finance_validated": true,
+   "phasing": {
+    "Y1Q1": 140000.0,
+    "Y1Q2": 140000.0,
+    "Y1Q3": 140000.0,
+    "Y1Q4": 140000.0,
+    "Y2Q1": 350000.0,
+    "Y2Q2": 350000.0,
+    "Y2Q3": 350000.0,
+    "Y2Q4": 350000.0,
+    "Y3Q1": 350000.0,
+    "Y3Q2": 350000.0,
+    "Y3Q3": 350000.0,
+    "Y3Q4": 350000.0
+   },
+   "realized_by_month": {
+    "2026-11": 28000
+   }
+  },
+  "evaluation": {
+   "strategic_alignment": 4,
+   "financial_roi": 4,
+   "feasibility": 3,
+   "customer_impact": 3,
+   "resource_readiness": 4,
+   "composite_score": 73.0,
+   "tier": "Tier 2 Operational",
+   "reviewer": "manager",
+   "notes": "Seed evaluation.",
+   "evaluated_at": "2026-12-10T22:27:09"
+  },
+  "signoff": {
+   "sponsor_name": "VP Flight Operations",
+   "sponsor_title": "VP, Flight Operations",
+   "sponsor_signed_at": "2026-10-15T09:00:00",
+   "sponsor_attested": true,
+   "owner_name": "Crew Planning Manager",
+   "owner_title": "Manager, Crew Planning",
+   "owner_signed_at": "2026-10-16T09:00:00",
+   "owner_attested": true
+  },
+  "stage": "Approved / Active",
+  "dmaic_phase": "Measure",
+  "gate_checklist": {
+   "Define: charter signed": true,
+   "Measure: baseline validated": false,
+   "Analyze: root causes confirmed": false,
+   "Improve: pilot results reviewed": false,
+   "Control: control plan in place": false
+  },
+  "tasks": [
+   {
+    "task_id": "586b1413",
+    "title": "Baseline reserve-demand analysis",
+    "owner": "lead",
+    "due_date": "2026-12-31",
+    "pct_complete": 65,
+    "phase": "Measure"
+   },
+   {
+    "task_id": "19b6881f",
+    "title": "Fatigue-risk screen validation",
+    "owner": "specialist",
+    "due_date": "2027-02-15",
+    "pct_complete": 20,
+    "phase": "Analyze"
+   }
+  ],
+  "raid": [
+   {
+    "raid_id": "51a845c4",
+    "kind": "Issue",
+    "description": "Historical disruption data gaps pre-2025",
+    "severity": "Medium",
+    "owner": "lead",
+    "mitigation": "Proxy from delay codes; sensitivity range",
+    "status": "Open"
+   }
+  ],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "manager",
+    "action": "Approved / Active",
+    "detail": "Both sign-offs captured.",
+    "score": null
+   }
+  ],
+  "effort_score": 3.0,
+  "impact_score": 3.5,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ },
+ {
+  "project_id": "EPMO-2026-006",
+  "charter": {
+   "title": "Kaizen: Cargo Warehouse Picking Accuracy",
+   "requestor": "specialist",
+   "business_unit": "Cargo",
+   "sponsor": "VP Cargo",
+   "process_owner": "Warehouse Manager",
+   "start_date": "2027-03-01",
+   "end_date": "2027-05-31",
+   "methodology": "Kaizen / Rapid Improvement",
+   "belt_required": "Yellow Belt",
+   "belt_lead": "Yellow Belt \u2014 T. Brooks",
+   "problem_statement": "What: 3.1% mis-picks in cargo build-up. Magnitude: $310k/yr rework and claims.",
+   "goal_statement": "Mis-picks below 0.8% within one Kaizen cycle.",
+   "in_scope": "Picking, labelling, build-up checks",
+   "out_of_scope": "ULD fleet renewal",
+   "sipoc": {
+    "suppliers": "Forwarders",
+    "inputs": "AWBs, freight",
+    "process": "Receive \u2192 pick \u2192 build \u2192 load",
+    "outputs": "Built ULDs",
+    "customers": "Airlines, forwarders"
+   },
+   "ctq": "Right freight, right flight",
+   "baseline_dpmo": 31000,
+   "sigma_level": 2.0,
+   "cycle_time_days": 1,
+   "process_capacity": "900 t/day",
+   "wastes": {
+    "Defects": "3.1% mis-picks",
+    "Motion": "Pickers criss-cross warehouse",
+    "Transportation": "Double-handling to build area"
+   }
+  },
+  "benefits": {
+   "cost_reduction": 310000,
+   "cost_avoidance": 0.0,
+   "revenue_uplift": 0.0,
+   "working_capital": 0.0,
+   "implementation_cost": 45000,
+   "maintenance_cost": 8000,
+   "hours_saved": 950,
+   "cycle_time_reduction_pct": 18,
+   "error_reduction_pct": 74,
+   "nps_lift": 3,
+   "risk_reduction": "",
+   "finance_partner": "Finance BP \u2014 M. Chen",
+   "finance_validated": false,
+   "phasing": {
+    "Y1Q1": 31000.0,
+    "Y1Q2": 31000.0,
+    "Y1Q3": 31000.0,
+    "Y1Q4": 31000.0,
+    "Y2Q1": 77500.0,
+    "Y2Q2": 77500.0,
+    "Y2Q3": 77500.0,
+    "Y2Q4": 77500.0,
+    "Y3Q1": 77500.0,
+    "Y3Q2": 77500.0,
+    "Y3Q3": 77500.0,
+    "Y3Q4": 77500.0
+   },
+   "realized_by_month": {}
+  },
+  "evaluation": {
+   "strategic_alignment": 3,
+   "financial_roi": 3,
+   "feasibility": 3,
+   "customer_impact": 3,
+   "resource_readiness": 3,
+   "composite_score": 0.0,
+   "tier": "Unrated",
+   "reviewer": "",
+   "notes": "",
+   "evaluated_at": ""
+  },
+  "signoff": {
+   "sponsor_name": "",
+   "sponsor_title": "",
+   "sponsor_signed_at": "",
+   "sponsor_attested": false,
+   "owner_name": "",
+   "owner_title": "",
+   "owner_signed_at": "",
+   "owner_attested": false
+  },
+  "stage": "Submitted",
+  "dmaic_phase": "Define",
+  "gate_checklist": {},
+  "tasks": [],
+  "raid": [],
+  "audit": [
+   {
+    "timestamp": "2026-12-10T22:27:09",
+    "actor": "specialist",
+    "action": "Submitted",
+    "detail": "Kaizen intake submitted.",
+    "score": null
+   }
+  ],
+  "effort_score": 2.0,
+  "impact_score": 2.5,
+  "created_at": "2026-12-10T22:27:09",
+  "updated_at": "2026-12-10T22:27:09"
+ }
+]
