@@ -175,6 +175,20 @@ st.sidebar.download_button(
          "Edit it offline and re-upload on Page 4 to reload the app.")
 st.sidebar.caption("Read-write: download → edit → re-upload on Page 4 "
                    "(Data Governance).")
+st.sidebar.divider()
+st.sidebar.subheader("📄 PDF Snapshot — All Outputs")
+try:
+    from pdf_snapshot import build_pdf_snapshot
+    st.sidebar.download_button(
+        "⬇️ One-click PDF snapshot (all outputs)",
+        data=build_pdf_snapshot(data, max(YEARS), overrides),
+        file_name="AeroStrat_PDF_Snapshot.pdf",
+        mime="application/pdf", use_container_width=True,
+        help="KPIs, positioning matrix, leaderboard, pillar scores, "
+             "rank trajectory, standards directory and data notes — "
+             "one PDF, current weights.")
+except Exception as exc:  # noqa: BLE001
+    st.sidebar.error(f"PDF snapshot unavailable: {exc}")
 
 
 # --------------------------------------------------------------------------- #
