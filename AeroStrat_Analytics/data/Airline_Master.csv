@@ -1,0 +1,19 @@
+IATA_Code,ICAO_Code,Airline_Name,Region,Alliance,Business_Model,Hub_Airports
+QR,QTR,Qatar Airways,Middle East,oneworld,FSNC,DOH
+EK,UAE,Emirates,Middle East,Unaligned,FSNC,DXB
+SQ,SIA,Singapore Airlines,Asia-Pacific,Star Alliance,FSNC,SIN
+TK,THY,Turkish Airlines,Europe,Star Alliance,FSNC,IST
+LH,DLH,Lufthansa,Europe,Star Alliance,FSNC,FRA;MUC
+AF,AFR,Air France,Europe,SkyTeam,FSNC,CDG
+BA,BAW,British Airways,Europe,oneworld,FSNC,LHR
+DL,DAL,Delta Air Lines,North America,SkyTeam,FSNC,ATL;DTW;MSP
+UA,UAL,United Airlines,North America,Star Alliance,FSNC,ORD;DEN;IAH;SFO
+AA,AAL,American Airlines,North America,oneworld,FSNC,DFW;CLT;MIA
+AC,ACA,Air Canada,North America,Star Alliance,FSNC,YYZ;YVR;YUL
+WS,WJA,WestJet,North America,Unaligned,Hybrid,YYC;YYZ
+NH,ANA,ANA,Asia-Pacific,Star Alliance,FSNC,HND;NRT
+CX,CPA,Cathay Pacific,Asia-Pacific,oneworld,FSNC,HKG
+FR,RYR,Ryanair,Europe,Unaligned,ULCC,DUB;STN;BGY
+U2,EZY,easyJet,Europe,Unaligned,LCC,LGW;LTN;MXP
+WN,SWA,Southwest Airlines,North America,Unaligned,LCC,DAL;MDW;BWI
+6E,IGO,IndiGo,Asia-Pacific,Unaligned,LCC,DEL;BOM;BLR

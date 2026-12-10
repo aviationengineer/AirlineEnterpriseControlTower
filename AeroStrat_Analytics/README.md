@@ -95,3 +95,9 @@ streamlit run app.py
 | `app.py` | 4-page Streamlit application |
 | `requirements.txt` | Python dependencies |
 | `airline_strategy_master.xlsx` | Generated parametric backend (illustrative) |
+
+## Master copy & read-write data flow
+
+- **Committed master copy (backend source of truth):** `data/Parameters_Weights.csv`, `data/Airline_Master.csv`, `data/Historical_KPIs.csv`, `data/Global_Ranking_Standards.csv` in this repo folder. The app loads these first; the binary `airline_strategy_master.xlsx` is generated from them / by `generate_excel_backend.py`.
+- **Google Sheet mirror:** https://docs.google.com/spreadsheets/d/1MIPvz0LriBjiKZDTmOpZOOgmP5hD-EsV2oLIMMJvur0/edit
+- **Front-end read-write:** sidebar and Page 4 offer **Download master Excel (current weights)** — save, edit offline, then re-upload on Page 4 to hot-reload the app with your data.

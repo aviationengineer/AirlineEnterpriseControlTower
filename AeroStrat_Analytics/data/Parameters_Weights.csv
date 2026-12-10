@@ -1,0 +1,33 @@
+AeroStrat Analytics — Parametric Configuration (ILLUSTRATIVE),,,,,
+Edit weights/bounds here or via the Streamlit Parameter Sandbox. Pillar weights must sum to 100%.,,,,,
+,,,,,
+Strategic Pillar Weights,,,,,
+Pillar,Weight_%,,,,
+Financial Strength,25,,,,
+Network & Hub Connectivity,20,,,,
+Operational Reliability,15,,,,
+Customer Experience & Brand,15,,,,
+Cost Efficiency,15,,,,
+Fleet & Sustainability,10,,,,
+TOTAL,=SUM(B6:B11),,,,
+Sub-Metric Weights & Normalization Bounds,,,,,
+Pillar,KPI_Metric,Sub_Weight_%,Norm_Min,Norm_Max,Lower_Is_Better
+Financial Strength,Operating_Margin_%,50,-15,25,No
+Financial Strength,RASK,30,3,12,No
+Financial Strength,Yield_Cents,20,4,16,No
+Network & Hub Connectivity,Destinations_Count,40,20,350,No
+Network & Hub Connectivity,Hub_Connectivity_Index,40,0,100,No
+Network & Hub Connectivity,ASK,20,10000,400000,No
+Operational Reliability,OTP_%,60,55,95,No
+Operational Reliability,Load_Factor_%,40,55,95,No
+Customer Experience & Brand,NPS_Score,70,-10,80,No
+Customer Experience & Brand,Yield_Cents,30,4,16,No
+Cost Efficiency,CASK,70,3,12,Yes
+Cost Efficiency,Load_Factor_%,30,55,95,No
+Fleet & Sustainability,Fleet_Avg_Age_Yrs,50,3,18,Yes
+Fleet & Sustainability,SAF_Adoption_%,50,0,10,No
+,,,,,
+Strategic Quadrant Thresholds (0-100 scale),,,,,
+Threshold,Value,,,,
+X_Threshold,50,,,,
+Y_Threshold,50,,,,

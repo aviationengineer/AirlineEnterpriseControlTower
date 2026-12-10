@@ -162,6 +162,20 @@ if col_b.button("Commit to Excel", use_container_width=True):
 
 overrides = {"pillar_weights": weights}
 
+st.sidebar.divider()
+st.sidebar.subheader("💾 Data Excel — Save / Download")
+st.sidebar.caption(f"Source: {data.source}")
+st.sidebar.download_button(
+    "⬇️ Download master Excel (current weights)",
+    data=de.master_workbook_bytes(data, overrides),
+    file_name="airline_strategy_master.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    use_container_width=True,
+    help="Save the full master workbook with your current pillar weights. "
+         "Edit it offline and re-upload on Page 4 to reload the app.")
+st.sidebar.caption("Read-write: download → edit → re-upload on Page 4 "
+                   "(Data Governance).")
+
 
 # --------------------------------------------------------------------------- #
 # Page 1 — Positioning Matrix                                                 #
@@ -489,6 +503,16 @@ def page_governance() -> None:
     st.dataframe(dq, use_container_width=True, hide_index=True,
                  column_config={"Completeness_%": st.column_config.ProgressColumn(
                      "Completeness", min_value=0, max_value=100, format="%.1f%%")})
+
+    st.subheader("Master Data Excel — Save / Download")
+    st.caption(f"Backend source: {data.source}. The committed master copy "
+               "lives in the repo under AeroStrat_Analytics/data/*.csv; "
+               "download it here as Excel, edit, and re-upload below.")
+    st.download_button(
+        "⬇️ Download airline_strategy_master.xlsx (current weights)",
+        data=de.master_workbook_bytes(data, overrides),
+        file_name="airline_strategy_master.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
     st.subheader("Executive Export")
     year = st.selectbox("Export year", YEARS, index=len(YEARS) - 1)

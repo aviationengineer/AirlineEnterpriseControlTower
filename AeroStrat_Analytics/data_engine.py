@@ -29,6 +29,11 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).parent
 DEFAULT_WORKBOOK = BASE_DIR / "airline_strategy_master.xlsx"
+# Committed master copy: the four workbook tabs as CSVs in git (the binary
+# xlsx cannot be snapshot-pushed). This is the backend source of truth.
+MASTER_CSV_DIR = BASE_DIR / "data"
+MASTER_TABS = ["Parameters_Weights", "Airline_Master", "Historical_KPIs",
+               "Global_Ranking_Standards"]
 
 MASTER_COLUMNS = ["IATA_Code", "ICAO_Code", "Airline_Name", "Region",
                   "Alliance", "Business_Model", "Hub_Airports"]
@@ -175,6 +180,58 @@ def _impute(kpis: pd.DataFrame) -> pd.DataFrame:
     return df.dropna(subset=["Year"]).assign(Year=lambda d: d["Year"].astype(int))
 
 
+def _load_from_csv_master(csv_dir: Path = MASTER_CSV_DIR) -> AeroStratData:
+    """Load the committed CSV master copy (data/*.csv) — backend truth."""
+    params_raw = pd.read_csv(csv_dir / "Parameters_Weights.csv", header=None)
+    master = pd.read_csv(csv_dir / "Airline_Master.csv")
+    kpis = pd.read_csv(csv_dir / "Historical_KPIs.csv")
+    standards = pd.read_csv(csv_dir / "Global_Ranking_Standards.csv")
+    _require_columns(master, MASTER_COLUMNS, "Airline_Master")
+    _require_columns(kpis, KPI_COLUMNS, "Historical_KPIs")
+    _require_columns(standards, STANDARD_COLUMNS, "Global_Ranking_Standards")
+    return AeroStratData(
+        parameters=_parse_parameters(params_raw),
+        master=master.dropna(subset=["IATA_Code"]).reset_index(drop=True),
+        kpis=_impute(kpis[KPI_COLUMNS]),
+        standards=standards.dropna(subset=["Standard_Name"]).reset_index(drop=True),
+        source="committed master copy (data/*.csv in repo)",
+    )
+
+
+def master_workbook_bytes(data: "AeroStratData",
+                          overrides: dict | None = None) -> bytes:
+    """Full master workbook (.xlsx bytes) for front-end download/save.
+
+    Includes current (possibly overridden) pillar weights so users can
+    save their scenario, edit offline, and re-upload via Page 4.
+    """
+    params = apply_overrides(data.parameters, overrides or {})
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as writer:
+        rows = [["AeroStrat Analytics — Parametric Configuration (ILLUSTRATIVE)"],
+                ["Edit weights/bounds here or via the Streamlit Parameter Sandbox. "
+                 "Pillar weights must sum to 100%."], [],
+                ["Pillar", "Weight_%"]]
+        rows += [[p, w] for p, w in params.pillar_weights.items()]
+        rows += [["TOTAL", sum(params.pillar_weights.values())], [],
+                 ["Pillar", "KPI_Metric", "Sub_Weight_%", "Norm_Min",
+                  "Norm_Max", "Lower_Is_Better"]]
+        for pillar, metrics in params.sub_metrics.items():
+            for metric, cfg in metrics.items():
+                rows.append([pillar, metric, cfg["weight"], cfg["min"],
+                             cfg["max"],
+                             "Yes" if cfg["lower_is_better"] else "No"])
+        rows += [[], ["Threshold", "Value"]]
+        rows += [[k, v] for k, v in params.quadrant_thresholds.items()]
+        pd.DataFrame(rows).to_excel(writer, sheet_name="Parameters_Weights",
+                                    index=False, header=False)
+        data.master.to_excel(writer, sheet_name="Airline_Master", index=False)
+        data.kpis.to_excel(writer, sheet_name="Historical_KPIs", index=False)
+        data.standards.to_excel(writer, sheet_name="Global_Ranking_Standards",
+                                index=False)
+    return buf.getvalue()
+
+
 def load_workbook(source: str | Path | BinaryIO | bytes | None = None) -> AeroStratData:
     """
     Load and validate the workbook. If the default file is missing (e.g.
@@ -182,6 +239,9 @@ def load_workbook(source: str | Path | BinaryIO | bytes | None = None) -> AeroSt
     on the fly via generate_excel_backend.
     """
     if source is None:
+        # Prefer the committed CSV master copy in data/ (live backend).
+        if all((MASTER_CSV_DIR / f"{t}.csv").exists() for t in MASTER_TABS):
+            return _load_from_csv_master()
         source = DEFAULT_WORKBOOK
         if not Path(source).exists():
             from generate_excel_backend import build_workbook
