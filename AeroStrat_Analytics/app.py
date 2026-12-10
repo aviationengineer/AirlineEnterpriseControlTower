@@ -52,6 +52,28 @@ st.markdown("""
   .std-card h4 {margin:0 0 6px 0;}
   .tag {display:inline-block; background:#123c6b; color:#bcd8f7; border-radius:999px;
         padding:2px 10px; font-size:11px; margin:2px 4px 2px 0;}
+  /* Left panel: high-contrast dark navy with bright text */
+  section[data-testid="stSidebar"] {background: #0a2242 !important;
+             border-right: 1px solid #2a5a94;}
+  section[data-testid="stSidebar"] * {color: #f2f7fd !important;}
+  section[data-testid="stSidebar"] h1,
+  section[data-testid="stSidebar"] h2,
+  section[data-testid="stSidebar"] h3 {color: #ffffff !important;}
+  section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
+  section[data-testid="stSidebar"] small {color: #cfe2f7 !important;}
+  section[data-testid="stSidebar"] label,
+  section[data-testid="stSidebar"] .stMarkdown,
+  section[data-testid="stSidebar"] p {color: #eaf2fb !important;
+             font-weight: 600;}
+  section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stTickBar"] *,
+  section[data-testid="stSidebar"] [data-testid="stSlider"] div[data-testid="stThumbValue"] {
+             color: #ffffff !important; font-weight: 700;}
+  section[data-testid="stSidebar"] button {background: #14509c !important;
+             color: #ffffff !important; border: 1px solid #4d8fd1 !important;
+             font-weight: 700;}
+  section[data-testid="stSidebar"] button:hover {background: #1a63bd !important;}
+  section[data-testid="stSidebar"] [data-testid="stAlert"] * {color: #0a2242 !important;}
+  section[data-testid="stSidebar"] hr {border-color: #2a5a94 !important;}
 </style>
 """, unsafe_allow_html=True)
 
