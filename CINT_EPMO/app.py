@@ -66,6 +66,12 @@ st.markdown("""
   hr {border-color:#2a5a94 !important;}
   code {background:#14509c !important;color:#ffffff !important;
     border:1px solid #7fb0e0;}
+  [data-testid="stExpander"] {background:#102a4d !important;
+    border:1px solid #2a5a94 !important;border-radius:8px;}
+  [data-testid="stExpander"] summary,
+  [data-testid="stExpander"] summary p,
+  [data-testid="stExpander"] summary span {color:#ffffff !important;
+    font-weight:700;}
   section[data-testid="stSidebar"] {background:#081426 !important;
     border-right:1px solid #c9a227;}
   section[data-testid="stSidebar"] * {color:#f2f7fd !important;}
