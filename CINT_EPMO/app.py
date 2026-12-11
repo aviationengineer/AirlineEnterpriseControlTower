@@ -64,6 +64,8 @@ st.markdown("""
   /* alerts keep dark text on pale */
   [data-testid="stAlert"] * {color:#081426 !important;}
   hr {border-color:#2a5a94 !important;}
+  code {background:#14509c !important;color:#ffffff !important;
+    border:1px solid #7fb0e0;}
   section[data-testid="stSidebar"] {background:#081426 !important;
     border-right:1px solid #c9a227;}
   section[data-testid="stSidebar"] * {color:#f2f7fd !important;}
@@ -87,6 +89,21 @@ st.markdown("""
 FIN = FinanceEngine()
 BUS = DEPARTMENT_NAMES  # Qatar Airways departments (see departments.py)
 CATEGORIES = ["Lean Six Sigma", "AI Adoption", "LSS Training"]
+
+
+def plotly_chart(fig, **kw):
+    """Render Plotly with high-contrast white text on the dark background."""
+    fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#ffffff", size=13),
+        title_font=dict(color="#ffffff", size=15),
+        legend=dict(font=dict(color="#ffffff", size=12),
+                    title_font=dict(color="#ffffff", size=12)))
+    fig.update_xaxes(tickfont=dict(color="#ffffff"), title_font=dict(color="#ffffff"),
+                     gridcolor="#2a5a94", linecolor="#7fb0e0")
+    fig.update_yaxes(tickfont=dict(color="#ffffff"), title_font=dict(color="#ffffff"),
+                     gridcolor="#2a5a94", linecolor="#7fb0e0")
+    st.plotly_chart(fig, **kw)
 
 
 def store() -> PortfolioStore:
@@ -201,7 +218,7 @@ def page_dashboard(user) -> None:
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
                           plot_bgcolor="rgba(0,0,0,0)", font_color="#d7e5f5",
                           height=560)
-        st.plotly_chart(fig, use_container_width=True)
+        plotly_chart(fig, use_container_width=True)
     with c2:
         split = pd.DataFrame([
             {"Category": "AI Adoption", "Projects": totals["ai_projects"]},
@@ -211,7 +228,7 @@ def page_dashboard(user) -> None:
                      title="Portfolio split — AI vs LSS vs Belt Training")
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
                           plot_bgcolor="rgba(0,0,0,0)", font_color="#d7e5f5")
-        st.plotly_chart(fig, use_container_width=True)
+        plotly_chart(fig, use_container_width=True)
         st.dataframe(summary, use_container_width=True, hide_index=True)
     with st.expander("🏢 Qatar Airways Departments & Sub-Departments "
                      f"({len(DEPARTMENTS)} departments)"):
@@ -288,7 +305,7 @@ def page_dashboard(user) -> None:
                               paper_bgcolor="rgba(0,0,0,0)",
                               plot_bgcolor="rgba(0,0,0,0)",
                               font_color="#d7e5f5")
-            st.plotly_chart(fig, use_container_width=True)
+            plotly_chart(fig, use_container_width=True)
     with c2:
         st.subheader("Stage-Gate Funnel (count · $ value)")
         order = [Stage.DRAFT.value, Stage.SUBMITTED.value,
@@ -306,7 +323,7 @@ def page_dashboard(user) -> None:
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
                           plot_bgcolor="rgba(0,0,0,0)",
                           font_color="#d7e5f5")
-        st.plotly_chart(fig, use_container_width=True)
+        plotly_chart(fig, use_container_width=True)
 
 
 # --------------------------------------------------------------------------- #
@@ -760,7 +777,7 @@ def page_pm(user) -> None:
         fig.update_layout(paper_bgcolor="rgba(0,0,0,0)",
                           plot_bgcolor="rgba(0,0,0,0)",
                           font_color="#d7e5f5")
-        st.plotly_chart(fig, use_container_width=True)
+        plotly_chart(fig, use_container_width=True)
     c1, c2 = st.columns(2)
     month = c1.text_input("Report month (YYYY-MM)", "2026-12")
     actual = c2.number_input("Actual realized savings ($)", 0.0, step=1000.0)
