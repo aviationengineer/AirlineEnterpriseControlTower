@@ -33,8 +33,37 @@ st.set_page_config(page_title="StratFlow EPMO", page_icon="💎",
 st.markdown("""
 <style>
   .stApp {background:#0b1b33;}
-  h1,h2,h3,h4 {color:#f2f7fd !important;}
-  p,li,label,.stMarkdown {color:#d7e5f5;}
+  h1,h2,h3,h4 {color:#ffffff !important;}
+  p,li,label,.stMarkdown,.stCaption,[data-testid="stCaptionContainer"],
+  [data-testid="stWidgetLabel"] p,[data-testid="stMarkdownContainer"] p,
+  [data-testid="stMetricLabel"],[data-testid="stMetricValue"],
+  [data-testid="stExpander"] summary,[data-testid="stExpander"] p,
+  [data-testid="stTabs"] button,[data-testid="stRadio"] label,
+  [data-testid="stCheckbox"] label {color:#eef5ff !important;}
+  [data-testid="stCaptionContainer"] {opacity:.92;}
+  /* inputs / selects / text areas: light field, dark text */
+  input,textarea,[data-baseweb="select"] > div,[data-baseweb="input"],
+  [data-testid="stNumberInput"] input,[data-testid="stTextInput"] input,
+  [data-testid="stTextArea"] textarea,[data-testid="stDateInput"] input {
+    background:#f2f7fd !important;color:#081426 !important;
+    border-color:#7fb0e0 !important;font-weight:600;}
+  [data-baseweb="select"] * {color:#081426 !important;}
+  [data-baseweb="popover"] * {color:#081426 !important;}
+  /* main-area buttons */
+  .stButton button,.stDownloadButton button,.stFormSubmitButton button {
+    background:#14509c !important;color:#ffffff !important;
+    border:1px solid #7fb0e0 !important;font-weight:700;}
+  .stButton button:hover,.stDownloadButton button:hover {
+    background:#1c66c4 !important;}
+  /* tables */
+  [data-testid="stDataFrame"],[data-testid="stTable"] {
+    background:#102a4d !important;border:1px solid #2a5a94;border-radius:8px;}
+  [data-testid="stTable"] th,[data-testid="stTable"] td {
+    color:#eef5ff !important;border-color:#2a5a94 !important;}
+  [data-testid="stTable"] th {background:#14509c !important;color:#fff !important;}
+  /* alerts keep dark text on pale */
+  [data-testid="stAlert"] * {color:#081426 !important;}
+  hr {border-color:#2a5a94 !important;}
   section[data-testid="stSidebar"] {background:#081426 !important;
     border-right:1px solid #c9a227;}
   section[data-testid="stSidebar"] * {color:#f2f7fd !important;}
