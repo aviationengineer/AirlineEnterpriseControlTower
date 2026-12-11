@@ -1,0 +1,2 @@
+PO_ID,Company_ID,Project_ID,PO_Number,PO_Date,Description,Amount_CAD,Tax_CAD,Total_CAD,Status,Notes
+PO-001,COMP-001,PRJ-001,,,Video advertisement production (awaiting PO),0,0,,Pending,Fill PO number/date when client issues PO.

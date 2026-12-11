@@ -1,0 +1,2 @@
+Invoice_ID,Company_ID,Project_ID,PO_ID,Invoice_Number,Invoice_Date,Due_Date,Amount_CAD,Tax_CAD,Total_CAD,Paid_CAD,Balance_CAD,Payment_Status,Notes
+INV-001,COMP-001,PRJ-001,PO-001,,,,,0,0,,0,,Unpaid

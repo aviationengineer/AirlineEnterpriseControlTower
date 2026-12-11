@@ -1,0 +1,4 @@
+Sale_ID,Company_ID,Project_ID,Opportunity_Name,Service_Type,Stage,Estimated_Value_CAD,Probability_%,Weighted_Value_CAD,Expected_Close_Date,Owner,Notes
+SAL-001,COMP-001,PRJ-001,Promo video production,Video Advertisement,Proposal,0,50,,,Ehsan,Set price after scope confirmation.
+SAL-002,COMP-001,PRJ-001,Website management retainer (monthly),Website Management,Lead,0,30,,,Ehsan,Potential work — pitch after video.
+SAL-003,COMP-001,PRJ-001,Social media management retainer (monthly),Social Media Management,Lead,0,30,,,Ehsan,Potential work — Reels/Shorts from renovation projects.

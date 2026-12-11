@@ -1,0 +1,9 @@
+Key,Value
+Purpose,"Basic CRM / project data model: companies, contacts, projects, sales, purchase orders, invoices."
+Primary keys,"Company_ID, Contact_ID, Project_ID, Sale_ID, PO_ID, Invoice_ID (unique, never reuse)."
+Relationships,Companies 1→many Contacts; Companies 1→many Projects; Projects 1→many Sales / Purchase Orders / Invoices; Contacts link to Companies via Company_ID.
+Flow,Company → Contact → Project (e.g. Video Advertisement) → Sale (quote/deal) → Purchase Order → Invoice → Payment status.
+Potential work,"Track upsell services per company/project: Website Management, Social Media Management, Video Advertisement, SEO, Branding."
+Status values,"Lead, Prospect, Active, On Hold, Completed, Lost / Paid, Unpaid, Overdue, Partial."
+Currency,CAD unless stated. Dates YYYY-MM-DD.
+Seed company,"Aura Developers (AURA Kitchen & Bath), Calgary — kitchen & bathroom renovations."
