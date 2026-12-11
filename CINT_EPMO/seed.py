@@ -7,7 +7,8 @@ from models import (BenefitCase, Charter, Evaluation, Project, RaidItem,
                     SignOff, Sipoc, Stage, Task)
 from finance import FinanceEngine
 from scoring import ScoringEngine
-from seed_ideas import IDEAS, TRAINING_DEPARTMENT, TRAINING_IDEAS
+from seed_ideas import (IDEAS, MRO_DEPARTMENT, MRO_IDEAS,
+                        TRAINING_DEPARTMENT, TRAINING_IDEAS)
 
 # flagship business unit -> (department, sub-department)
 _FLAGSHIP_DEPT = {
@@ -321,6 +322,8 @@ def _expanded_projects(start: int) -> list[Project]:
     entries = [(dept, idea) for dept, ideas in IDEAS.items()
                for idea in ideas]
     entries += [(TRAINING_DEPARTMENT, idea) for idea in TRAINING_IDEAS]
+    # MRO last so existing IDs (001-076) stay stable; MRO = 077-094.
+    entries += [(MRO_DEPARTMENT, idea) for idea in MRO_IDEAS]
     for i, (dept, (title, sub, category, methodology, belt,
                    annual_k, impl_k, note)) in enumerate(entries):
         annual, impl = annual_k * 1000.0, impl_k * 1000.0

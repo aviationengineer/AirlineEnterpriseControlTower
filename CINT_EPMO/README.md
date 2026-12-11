@@ -69,16 +69,24 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Qatar Airways expansion (2026-12-10)
+## Qatar Airways expansion (2026-12-10, MRO added 2026-12-11)
 
-- **Departments:** `departments.py` — 22 Qatar Airways departments /
-  105 sub-departments (incl. Cargo, Qatar Aircraft Catering Company,
+- **Departments:** `departments.py` — 23 Qatar Airways departments /
+  123 sub-departments (incl. Cargo, Qatar Aircraft Catering Company,
   Qatar Duty Free, Qatar Aviation Services, Qatar Executive, Qatar
   Airways Holidays, United Media International, Qatar Distribution
   Company). Shown on the dashboard and used as intake/filter options.
-- **Portfolio:** 76 seeded projects — 39 Lean Six Sigma, 33 AI Adoption,
+- **MRO:** "MRO — Maintenance, Repair & Overhaul" department with 18
+  sub-departments in 5 groups (Line, Light & Outstation Maintenance;
+  Base / Heavy Maintenance & Specialized Services; Component, Engine &
+  Workshop MRO; Engineering, Airworthiness & CAMO; Planning, Supply
+  Chain & Commercial Support), each with a tentative project
+  (EPMO-2026-077 to -094; 9 Lean Six Sigma + 9 AI Adoption).
+- **Portfolio:** 94 seeded projects — 48 Lean Six Sigma, 42 AI Adoption,
   4 LSS belt training programmes (Yellow, Green, Black, Master Black
-  Belt) — every department has ≥3 projects. AI ideas benchmarked from
+  Belt) — every department has ≥3 projects. Estimated opportunity
+  $106.22M/yr annual hard benefit, $282.63M 3-year net (illustrative).
+  AI ideas benchmarked from
   industry examples (predictive maintenance, virtual agents, fuel/route
   and crew optimisation, Smart Gating, GenAI disruption messages, AI
   pricing, baggage prediction, cargo document AI, manual assistants).

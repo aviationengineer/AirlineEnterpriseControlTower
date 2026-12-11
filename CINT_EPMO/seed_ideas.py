@@ -150,3 +150,87 @@ TRAINING_IDEAS: list[tuple] = [
   "and governance of the enterprise LSS programme."),
 ]
 TRAINING_DEPARTMENT = "Human Resources & People"
+
+# Qatar Airways MRO — tentative projects, one per MRO sub-department
+# (structure/descriptions supplied 2026-12-11; $ illustrative).
+# Appended after training in seed.py so IDs continue EPMO-2026-077+.
+MRO_DEPARTMENT = "MRO — Maintenance, Repair & Overhaul"
+MRO_IDEAS: list[tuple] = [
+ # 1. Line, Light & Outstation Maintenance
+ ("DMAIC: Line Maintenance Turnaround Defect Rectification",
+  "Line Maintenance (MRO)", LSS, DMAIC, B, 1150, 220,
+  "Transit/turnaround servicing and overnight checks: cut defect "
+  "rectification time and technical delays on active flights."),
+ ("Lean: Light Check & Outstation Maintenance Standard Work",
+  "Light Maintenance & Outstations", LSS, LEAN, G, 680, 110,
+  "Scheduled light checks and station support across outstations: "
+  "standard work packs, spares/tooling positioning, fewer AOG waits."),
+ ("AI Cabin & IFE Fault Prediction and First-Time-Fix",
+  "Cabin & IFE Maintenance", AI, DMAIC, G, 920, 300,
+  "Predict cabin/IFE failures from defect history; pre-position parts "
+  "and raise first-time-fix rate for cabin equipment and IFE systems."),
+ ("AI Repeat-Defect Prediction & Defect Control Prioritisation",
+  "Defect Control", AI, DMAIC, B, 1350, 520,
+  "Tracking/troubleshooting fault resolution across operating aircraft: "
+  "ML flags repeat defects and prioritises rectification before delays."),
+ # 2. Base / Heavy Maintenance & Specialized Services
+ ("DMAIC: Heavy Maintenance Non-Routine Findings & Hangar TAT",
+  "Heavy Maintenance", LSS, DMAIC, B, 1900, 420,
+  "Major hangar checks, structural inspections and airframe work: "
+  "faster non-routine finding disposition shortens check turnaround."),
+ ("Kaizen: Specialized Services Dispatch & Team Utilisation",
+  "Specialized Services", LSS, KAIZEN, G, 540, 80,
+  "Dedicated technical support/specialty teams: dispatch standard work "
+  "raises utilisation and cuts waiting time for specialist tasks."),
+ # 3. Component, Engine & Workshop MRO
+ ("DMAIC: Engine Shop Test-Cell Throughput & Queue Reduction",
+  "Engine Shop / Engine MRO", LSS, DMAIC, B, 1500, 350,
+  "Engine maintenance, testing and overhaul support: debottleneck "
+  "test-cell scheduling and build/test queues to lift throughput."),
+ ("AI Avionics Workshop No-Fault-Found & Bench-Test Analytics",
+  "Avionics Workshops", AI, DMAIC, G, 760, 260,
+  "Testing/repair of avionics and electronic units: predict "
+  "no-fault-found outcomes and target bench-test capacity."),
+ ("Lean: Wheels and Brakes Workshop Turnaround Time",
+  "Wheels and Brakes Workshop", LSS, LEAN, G, 890, 140,
+  "Inspection, servicing and overhaul of wheel/brake assemblies: "
+  "cell layout and kitting cut turnaround and rotable pool needs."),
+ ("DMAIC: Heat Exchanger & Specialty Component Repair Flow",
+  "Heat Exchanger & Specialty Component Shops", LSS, DMAIC, G, 620, 100,
+  "In-house cleaning, inspection, repair and testing of specialised "
+  "components (e.g. air-to-air heat exchangers): less rework/scrap."),
+ ("AI Cabin Modification Planning & Kit Configuration",
+  "Cabin & Modification Services", AI, AGILE, G, 710, 240,
+  "Off-wing cabin component repair, refurbishment and aircraft "
+  "modifications: AI kit/configuration planning cuts mod downtime."),
+ # 4. Engineering, Airworthiness & CAMO
+ ("AI Engineering Repair-Scheme & Technical Support Assistant",
+  "Engineering & Technical", AI, AGILE, B, 980, 320,
+  "Aircraft systems engineering, modifications and repair engineering: "
+  "GenAI assistant over repair schemes/technical records speeds answers."),
+ ("AI CAMO Airworthiness Directive Compliance Automation",
+  "Airworthiness / CAMO", AI, AGILE, B, 1240, 380,
+  "Continuing airworthiness management: automate AD/SB applicability "
+  "assessment, maintenance-programme compliance and regulatory tracking."),
+ ("DMAIC: MRO Quality Audit Findings & Inspection Escapes",
+  "Quality & Safety / Compliance", LSS, DMAIC, G, 580, 90,
+  "Regulatory adherence, QA and inspection standards: reduce repeat "
+  "audit findings and inspection escapes across maintenance areas."),
+ # 5. Planning, Supply Chain & Commercial Support
+ ("AI Production Planning — Work-Package & Man-Hour Optimisation",
+  "Production Planning", AI, AGILE, B, 1400, 550,
+  "Scheduling maintenance events, work packages, man-hour capacity "
+  "and turnaround times (TAT): optimise hangar/line capacity loading."),
+ ("Lean: Parts Induction & Quarantine Lead-Time Reduction",
+  "Supply Chain & Materials / Parts Induction", LSS, LEAN, G, 840, 130,
+  "Sourcing, incoming inspection, quarantine controls and stock "
+  "induction: cut parts quarantine lead time without compliance loss."),
+ ("AI MRO Commercial Quoting & Variation Prediction",
+  "MRO Commercial & Customer Operations", AI, AGILE, G, 960, 300,
+  "Third-party MRO contracts/customer accounts: predict work-package "
+  "cost and variations for faster, more accurate quoting."),
+ ("AI Maintenance Cost, Billing & Variation Anomaly Detection",
+  "Maintenance Finance & Ops Coordination", AI, DMAIC, G, 780, 260,
+  "Cost control and billing/variation tracking aligned with flight "
+  "operations: flag cost anomalies and unbilled variation work early."),
+]

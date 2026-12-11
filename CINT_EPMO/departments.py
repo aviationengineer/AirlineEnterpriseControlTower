@@ -23,6 +23,29 @@ DEPARTMENTS: dict[str, list[str]] = {
     "Engineering & Maintenance": ["Line Maintenance", "Base / Heavy Maintenance",
                                   "Components & Workshops", "Maintenance Planning & Control",
                                   "Engineering Quality & Technical Records"],
+    # Qatar Airways MRO (Maintenance, Repair & Overhaul) — 5 groups,
+    # 18 sub-departments (structure supplied 2026-12-11). Group noted
+    # in comments; "Line Maintenance" carries an (MRO) suffix because
+    # the name already exists under Engineering & Maintenance.
+    "MRO — Maintenance, Repair & Overhaul": [
+        # 1. Line, Light & Outstation Maintenance
+        "Line Maintenance (MRO)", "Light Maintenance & Outstations",
+        "Cabin & IFE Maintenance", "Defect Control",
+        # 2. Base / Heavy Maintenance & Specialized Services
+        "Heavy Maintenance", "Specialized Services",
+        # 3. Component, Engine & Workshop MRO
+        "Engine Shop / Engine MRO", "Avionics Workshops",
+        "Wheels and Brakes Workshop",
+        "Heat Exchanger & Specialty Component Shops",
+        "Cabin & Modification Services",
+        # 4. Engineering, Airworthiness & CAMO
+        "Engineering & Technical", "Airworthiness / CAMO",
+        "Quality & Safety / Compliance",
+        # 5. Planning, Supply Chain & Commercial Support
+        "Production Planning",
+        "Supply Chain & Materials / Parts Induction",
+        "MRO Commercial & Customer Operations",
+        "Maintenance Finance & Ops Coordination"],
     "Cargo & Logistics": ["Qatar Airways Cargo — Commercial", "Cargo Operations & Warehousing",
                           "Cargo Revenue Management", "Special Products (Pharma, Perishables, Live Animals)",
                           "Cargo Digital & e-AWB"],
